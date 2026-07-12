@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080b10" />
+<title>Supertrend + SnR Checklist</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b10;
+    --card:#12161d;
+    --card-b:#1c222c;
+    --text:#e7ebf0;
+    --muted:#7c8798;
+    --dim:#4b5563;
+    --green:#2dd4a7;
+    --amber:#f5b94f;
+    --red:#f0576a;
+    --blue:#5b9bf0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    padding-bottom:3rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .hero{ text-align:center; padding:2.2rem 1.25rem 1.5rem; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem; letter-spacing:0.22em; color:var(--muted);
+    text-transform:uppercase; margin-bottom:0.9rem;
+  }
+  .headline{
+    font-family:'Archivo',sans-serif; font-weight:900; font-size:2.5rem;
+    line-height:0.98; letter-spacing:-0.02em; text-transform:uppercase; color:var(--text);
+  }
+  .headline .accent{ color:var(--green); }
+  .instructions{
+    margin-top:1rem; font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem; letter-spacing:0.06em; color:var(--dim);
+  }
+
+  .toggle-row{ display:flex; gap:0.5rem; padding:0 1.25rem; margin-bottom:1.4rem; }
+  .toggle-btn{
+    flex:1; padding:0.7rem; border-radius:12px; border:1.5px solid var(--card-b);
+    background:var(--card); color:var(--muted); font-family:'JetBrains Mono',monospace;
+    font-weight:700; font-size:0.82rem; letter-spacing:0.05em; cursor:pointer;
+  }
+  .toggle-btn.active-sell{ border-color:var(--red); background:rgba(240,87,106,0.1); color:var(--red); }
+  .toggle-btn.active-buy{ border-color:var(--green); background:rgba(45,212,167,0.1); color:var(--green); }
+
+  .progress-card{
+    margin:0 1.25rem 1.6rem; background:var(--card); border:1px solid var(--card-b);
+    border-radius:18px; padding:1.3rem 1.3rem 1.1rem;
+  }
+  .progress-top{ display:flex; align-items:flex-start; justify-content:space-between; }
+  .progress-frac{ font-family:'Archivo',sans-serif; font-weight:900; font-size:2.7rem; color:var(--green); line-height:1; }
+  .skip-note{
+    font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--amber);
+    font-weight:600; display:block; margin-top:0.3rem; letter-spacing:0.02em;
+  }
+  .progress-mid{ text-align:right; }
+  .progress-label{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.1em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .reset-btn{
+    margin-top:0.6rem; padding:0.45rem 0.9rem; border-radius:999px; background:transparent;
+    border:1px solid var(--card-b); color:var(--muted); font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem; font-weight:600; letter-spacing:0.04em; cursor:pointer;
+  }
+  .progress-bar-track{ margin-top:1rem; height:6px; border-radius:99px; background:var(--card-b); overflow:hidden; }
+  .progress-bar-fill{
+    height:100%; background:var(--dim); border-radius:99px;
+    transition:width 0.4s cubic-bezier(0.65,0,0.35,1), background 0.3s ease; width:0%;
+  }
+  .status-line{ margin-top:0.8rem; font-size:0.82rem; font-weight:600; color:var(--dim); }
+  .status-line.ready{ color:var(--green); }
+  .status-line.partial{ color:var(--amber); }
+  .status-line.blocked{ color:var(--red); }
+
+  .session-card{
+    margin:0 1.25rem 1.6rem; padding:0.85rem 1.1rem; border-radius:14px; background:var(--card);
+    border:1px solid var(--card-b); display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem;
+  }
+  .session-card .label{ color:var(--muted); letter-spacing:0.05em; }
+  .session-ok{ color:var(--green); font-weight:700; }
+  .session-warn{ color:var(--amber); font-weight:700; }
+
+  .sections{ padding:0 1.25rem; }
+  .step-head{ display:flex; align-items:center; gap:0.7rem; margin-bottom:0.7rem; margin-top:1.8rem; }
+  .step-badge{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:700;
+    letter-spacing:0.08em; padding:0.3rem 0.6rem; border-radius:7px; color:var(--bg);
+  }
+  .step-title{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.05rem; flex:1; }
+  .step-count{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--dim); }
+
+  .item{
+    display:flex; align-items:flex-start; gap:0.9rem; padding:1rem 1.1rem; border-radius:16px;
+    background:var(--card); border:1.5px solid var(--card-b); margin-bottom:0.6rem; cursor:pointer;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .item.state-check{ border-color:var(--green); background:rgba(45,212,167,0.06); }
+  .item.state-skip{ border-color:var(--amber); background:rgba(245,185,79,0.05); opacity:0.65; }
+
+  .checkbox{
+    flex-shrink:0; width:24px; height:24px; border-radius:8px; border:2px solid var(--card-b);
+    margin-top:0.1rem; display:flex; align-items:center; justify-content:center; transition:all 0.15s ease;
+  }
+  .item.state-check .checkbox{ background:var(--green); border-color:var(--green); }
+  .item.state-skip .checkbox{ background:transparent; border-color:var(--amber); }
+  .checkbox svg{ width:14px; height:14px; opacity:0; }
+  .item.state-check .checkbox svg.check-icon{ opacity:1; }
+  .checkbox .skip-mark{ opacity:0; color:var(--amber); font-family:'JetBrains Mono',monospace; font-weight:700; font-size:0.85rem; }
+  .item.state-skip .checkbox .skip-mark{ opacity:1; }
+
+  .item-title{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.95rem; line-height:1.3; margin-bottom:0.3rem; }
+  .item.state-skip .item-title{ text-decoration:line-through; text-decoration-color:var(--amber); }
+  .item-sub{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; line-height:1.55; color:var(--muted); }
+
+  .footnote{
+    text-align:center; color:var(--dim); font-size:0.68rem; padding:2rem 1.5rem 0;
+    line-height:1.6; font-family:'JetBrains Mono',monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">XAUUSD · 15M ENTRY PROTOCOL</div>
+  <div class="headline">SUPERTREND<br/>+ <span class="accent">SnR</span> CHECKLIST</div>
+  <div class="instructions">TAP = CENTANG &middot; TAP LAGI = SKIP &middot; TAP LAGI = RESET</div>
+</div>
+
+<div class="toggle-row">
+  <button class="toggle-btn" id="btnSell" onclick="setDirection('sell')">SELL SETUP</button>
+  <button class="toggle-btn" id="btnBuy" onclick="setDirection('buy')">BUY SETUP</button>
+</div>
+
+<div class="progress-card">
+  <div class="progress-top">
+    <div>
+      <div class="progress-frac mono" id="fracText">0/13</div>
+      <span class="skip-note" id="skipNote"></span>
+    </div>
+    <div class="progress-mid">
+      <div class="progress-label">Konfirmasi Terpenuhi</div>
+      <button class="reset-btn" onclick="resetChecklist()">&#8635; RESET</button>
+    </div>
+  </div>
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="barFill"></div></div>
+  <div class="status-line" id="statusLine">&mdash; Belum ada yang dicek...</div>
+</div>
+
+<div class="session-card">
+  <span class="label">SESI WIB SEKARANG</span>
+  <span class="mono" id="sessionVal">&mdash;</span>
+</div>
+
+<div class="sections" id="checklist"></div>
+
+<div class="footnote">Tool bantu disiplin entry &mdash; bukan sinyal otomatis.<br/>Keputusan akhir tetap di tangan kamu.</div>
+
+<script>
+const STEP_COLORS = ["#f0576a", "#f5b94f", "#2dd4a7", "#5b9bf0"];
+
+const STEPS = [
+  { title:"Bias Market (H4)", color:STEP_COLORS[0], items:[
+      { id:"h4_supertrend",
+        titleSell:"Supertrend H4 (10,3) arah bearish", titleBuy:"Supertrend H4 (10,3) arah bullish",
+        subSell:"Garis merah di H4 &middot; tunggu 1 candle H4 close setelah flip", subBuy:"Garis hijau di H4 &middot; tunggu 1 candle H4 close setelah flip" },
+      { id:"h4_zone",
+        titleSell:"Harga di bawah zona Resistance BigBeluga H4", titleBuy:"Harga di atas zona Support BigBeluga H4",
+        subSell:"Cek dashboard S/R &mdash; pastikan belum breakout ke atas zona", subBuy:"Cek dashboard S/R &mdash; pastikan belum breakdown di bawah zona" },
+  ]},
+  { title:"Struktur & Zona (H1)", color:STEP_COLORS[1], items:[
+      { id:"h1_zone",
+        titleSell:"Harga sudah rally ke zona Resistance BigBeluga", titleBuy:"Harga sudah turun ke zona Support BigBeluga",
+        subSell:"Zona kuat = sudah diuji minimal 2x sebelumnya", subBuy:"Zona kuat = sudah diuji minimal 2x sebelumnya" },
+      { id:"h1_lastbreak",
+        titleSell:"Last Break searah bearish, atau ada retest jelas", titleBuy:"Last Break searah bullish, atau ada retest jelas",
+        subSell:"Kalau Last Break berlawanan tanpa retest &rarr; tunda", subBuy:"Kalau Last Break berlawanan tanpa retest &rarr; tunda" },
+      { id:"h1_notbroken",
+        titleSell:"Zona resistance belum breakout bersih", titleBuy:"Zona support belum breakdown bersih",
+        subSell:"Sudah ditembus candle besar + close di luar = level tidak valid", subBuy:"Sudah ditembus candle besar + close di luar = level tidak valid" },
+  ]},
+  { title:"Konfirmasi Entry (M15)", color:STEP_COLORS[2], items:[
+      { id:"m15_flip",
+        titleSell:"Supertrend M15 flip merah di dalam/dekat zona", titleBuy:"Supertrend M15 flip hijau di dalam/dekat zona",
+        subSell:"Bukan cuma wick &mdash; pastikan flip beneran terjadi", subBuy:"Bukan cuma wick &mdash; pastikan flip beneran terjadi" },
+      { id:"m15_close",
+        titleSell:"Sinyal di candle M15 yang sudah close", titleBuy:"Sinyal di candle M15 yang sudah close",
+        subSell:"Jangan entry di candle yang masih berjalan", subBuy:"Jangan entry di candle yang masih berjalan" },
+      { id:"m15_break",
+        titleSell:"Label '&lt; Break' muncul searah bias (opsional)", titleBuy:"Label '&lt; Break' muncul searah bias (opsional)",
+        subSell:"Kalau muncul, konfirmasi struktur makin kuat", subBuy:"Kalau muncul, konfirmasi struktur makin kuat" },
+  ]},
+  { title:"Sesi & Disiplin", color:STEP_COLORS[3], items:[
+      { id:"risk_session",
+        titleSell:"Sekarang dalam jam 08:00&ndash;12:00 WIB", titleBuy:"Sekarang dalam jam 08:00&ndash;12:00 WIB",
+        subSell:"Di luar jam ini, riwayat kamu sering kebawa emosi", subBuy:"Di luar jam ini, riwayat kamu sering kebawa emosi" },
+      { id:"risk_news",
+        titleSell:"Tidak ada news &#9733;&#9733;&#9733; dalam 30 menit", titleBuy:"Tidak ada news &#9733;&#9733;&#9733; dalam 30 menit",
+        subSell:"Cek Forex Factory sebelum duduk di depan chart", subBuy:"Cek Forex Factory sebelum duduk di depan chart" },
+      { id:"risk_maxtrade",
+        titleSell:"Belum melebihi 3 trade hari ini", titleBuy:"Belum melebihi 3 trade hari ini",
+        subSell:"Trade ke-4+ biasanya hasil emosi, bukan sistem", subBuy:"Trade ke-4+ biasanya hasil emosi, bukan sistem" },
+      { id:"risk_emotion",
+        titleSell:"Kondisi emosi tenang, bukan revenge trading", titleBuy:"Kondisi emosi tenang, bukan revenge trading",
+        subSell:"Kalau baru loss dan pengen 'balikin', skip dulu", subBuy:"Kalau baru loss dan pengen 'balikin', skip dulu" },
+      { id:"risk_sl",
+        titleSell:"SL & TP1 (R:R 1:1) sudah ditentukan di structure", titleBuy:"SL & TP1 (R:R 1:1) sudah ditentukan di structure",
+        subSell:"SL di atas swing high terakhir, bukan angka bulat", subBuy:"SL di bawah swing low terakhir, bukan angka bulat" },
+  ]},
+];
+
+let direction = localStorage.getItem("st_snr_direction") || "sell";
+let today = new Date().toISOString().slice(0,10);
+
+function storageKey(){ return "st_snr_state_" + today + "_" + direction; }
+function loadState(){ try{ return JSON.parse(localStorage.getItem(storageKey())) || {}; } catch(e){ return {}; } }
+function saveState(s){ localStorage.setItem(storageKey(), JSON.stringify(s)); localStorage.setItem("st_snr_direction", direction); }
+
+function setDirection(dir){ direction = dir; render(); }
+
+function cycleState(id){
+  const s = loadState();
+  const cur = s[id] || "none";
+  const next = cur === "none" ? "check" : (cur === "check" ? "skip" : "none");
+  s[id] = next;
+  saveState(s);
+  render();
+}
+
+function totalItems(){ return STEPS.reduce((a,st)=>a+st.items.length,0); }
+
+function render(){
+  document.getElementById("btnSell").className = "toggle-btn" + (direction==="sell" ? " active-sell" : "");
+  document.getElementById("btnBuy").className = "toggle-btn" + (direction==="buy" ? " active-buy" : "");
+
+  const state = loadState();
+  const container = document.getElementById("checklist");
+  container.innerHTML = "";
+
+  let checked = 0, skipped = 0;
+  const total = totalItems();
+
+  STEPS.forEach((step, idx) => {
+    const head = document.createElement("div");
+    head.className = "step-head";
+    let stepChecked = 0;
+    step.items.forEach(it => { if((state[it.id]||"none")==="check") stepChecked++; });
+    head.innerHTML = `
+      <span class="step-badge mono" style="background:${step.color}">STEP ${idx+1}</span>
+      <span class="step-title">${step.title}</span>
+      <span class="step-count mono">${stepChecked}/${step.items.length}</span>
+    `;
+    container.appendChild(head);
+
+    step.items.forEach(it => {
+      const st = state[it.id] || "none";
+      if(st === "check") checked++;
+      if(st === "skip") skipped++;
+      const row = document.createElement("div");
+      row.className = "item" + (st==="check" ? " state-check" : "") + (st==="skip" ? " state-skip" : "");
+      row.onclick = () => cycleState(it.id);
+      row.innerHTML = `
+        <div class="checkbox">
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#080b10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="skip-mark">&ndash;</span>
+        </div>
+        <div>
+          <div class="item-title">${direction==="sell" ? it.titleSell : it.titleBuy}</div>
+          <div class="item-sub">${direction==="sell" ? it.subSell : it.subBuy}</div>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  });
+
+  document.getElementById("fracText").innerHTML = `${checked}/${total}` +
+    (skipped>0 ? `<span class="skip-note mono">${skipped} SKIP</span>` : "");
+
+  const pct = total ? Math.round((checked/total)*100) : 0;
+  document.getElementById("barFill").style.width = pct + "%";
+
+  const statusEl = document.getElementById("statusLine");
+  const barFill = document.getElementById("barFill");
+  if(checked === 0 && skipped === 0){
+    statusEl.textContent = "\u2014 Belum ada yang dicek...";
+    statusEl.className = "status-line";
+    barFill.style.background = "#4b5563";
+  } else if(checked === total){
+    statusEl.textContent = "\u2713 SEMUA SYARAT TERPENUHI \u2014 SIAP EKSEKUSI " + (direction==="sell"?"SELL":"BUY");
+    statusEl.className = "status-line ready";
+    barFill.style.background = "#2dd4a7";
+  } else if(pct >= 60){
+    statusEl.textContent = "Hampir siap \u2014 masih ada syarat belum terpenuhi";
+    statusEl.className = "status-line partial";
+    barFill.style.background = "#f5b94f";
+  } else {
+    statusEl.textContent = "Syarat belum cukup \u2014 NO TRADE dulu";
+    statusEl.className = "status-line blocked";
+    barFill.style.background = "#f0576a";
+  }
+
+  updateSession();
+}
+
+function updateSession(){
+  const now = new Date();
+  const wibHour = (now.getUTCHours() + 7) % 24;
+  const inSession = wibHour >= 8 && wibHour < 12;
+  const el = document.getElementById("sessionVal");
+  const hh = String(wibHour).padStart(2,"0");
+  const mm = String(now.getUTCMinutes()).padStart(2,"0");
+  el.innerHTML = `${hh}:${mm} WIB \u2014 <span class="${inSession?'session-ok':'session-warn'}">${inSession ? "DALAM SESI" : "LUAR SESI"}</span>`;
+}
+
+function resetChecklist(){
+  localStorage.removeItem(storageKey());
+  render();
+}
+
+render();
+setInterval(updateSession, 30000);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
